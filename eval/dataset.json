@@ -1,0 +1,495 @@
+[
+  {
+    "id": "Q01",
+    "category": "direct",
+    "question": "İnsan Kaynakları ve Etik Politikaları belgesinin belge numarası ve geçerlilik tarihi nedir?",
+    "reference_answer": "İnsan Kaynakları ve Etik Politikaları belgesinin belge numarası HR-2026-002, geçerlilik tarihi ise 14 Ekim 2026'dır.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "İnsan Kaynakları ve Etik Politikaları\nBelge No: HR-2026-002\nGeçerlilik Tarihi: 14 Ekim 2026\nKapsam: Beyaz yaka ve mavi yaka tüm şirket çalışanları",
+    "source_chunks": [
+      "İnsan Kaynakları ve Etik Politikaları\nBelge No: HR-2026-002\nGeçerlilik Tarihi: 14 Ekim 2026\nKapsam: Beyaz yaka ve mavi yaka tüm şirket çalışanları"
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "direct",
+    "question": "Martur Fompak'ta işe alım süreçleri hangi yöntem ve ilkelerle yürütülür?",
+    "reference_answer": "İşe alım süreçleri fırsat eşitliği, yetkinlik bazlı mülakat ve teknik değerlendirme testleri ile yürütülür.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "İşe alım süreçleri fırsat eşitliği, yetkinlik bazlı mülakat ve teknik değerlendirme testleri ile yürütülür.",
+    "source_chunks": [
+      "İşe alım süreçleri fırsat eşitliği, yetkinlik bazlı mülakat ve teknik değerlendirme testleri ile yürütülür."
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "direct",
+    "question": "Martur Fompak'ın ayrımcılık ve çocuk işçi çalıştırma konusundaki politikası nedir ve hangi uluslararası sözleşmelere uyum sağlanır?",
+    "reference_answer": "Ayrımcılık ve çocuk işçi çalıştırma kesinlikle yasaktır ve ILO sözleşmelerine tam uyum sağlanır.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Ayrımcılık ve çocuk işçi çalıştırma kesinlikle yasaktır (ILO sözleşmelerine tam uyum).",
+    "source_chunks": [
+      "Ayrımcılık ve çocuk işçi çalıştırma kesinlikle yasaktır (ILO sözleşmelerine tam uyum)."
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "direct",
+    "question": "Yeni işe başlayan mavi yaka çalışanlar üretime geçmeden önce ne kadar sürelik ve hangi konularda oryantasyondan geçer?",
+    "reference_answer": "Yeni işe başlayan her mavi yaka çalışan, üretime geçmeden önce 5 günlük İSG ve temel kalite oryantasyonundan geçer.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Oryantasyon (Onboarding): Yeni işe başlayan her mavi yaka çalışan, üretime geçmeden önce 5 günlük İSG ve temel kalite oryantasyonundan geçer.",
+    "source_chunks": [
+      "Oryantasyon (Onboarding): Yeni işe başlayan her mavi yaka çalışan, üretime geçmeden önce 5 günlük İSG ve temel kalite oryantasyonundan geçer."
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "direct",
+    "question": "Polivalans (Çoklu Beceri) Matrisi ne amaçla kullanılır ve operatör yetkinlikleri hangi skalada puanlanır?",
+    "reference_answer": "Polivalans Matrisi hat dengelemesi ve ergonomi için operatörlerin farklı istasyonlarda çalışabilme yetkinliklerini ölçmek amacıyla kullanılır ve 1-4 skalasında puanlanır.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Polivalans (Çoklu Beceri) Matrisi: Hat dengelemesi ve ergonomi için operatörlerin farklı istasyonlarda çalışabilme yetkinlikleri ölçülür ve puanlanır (1-4 skalası).",
+    "source_chunks": [
+      "Polivalans (Çoklu Beceri) Matrisi: Hat dengelemesi ve ergonomi için operatörlerin farklı istasyonlarda çalışabilme yetkinlikleri ölçülür ve puanlanır (1-4 skalası)."
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "direct",
+    "question": "Beyaz yaka çalışanlar için yetkinlik gelişimi kapsamında hangi uygulamalar yürütülür?",
+    "reference_answer": "Beyaz yaka çalışanlar için yıllık 360 derece performans değerlendirme ve bireysel gelişim planı (IDP) uygulanır.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Yetkinlik Gelişimi: Beyaz yaka çalışanlar için yıllık 360 derece performans değerlendirme ve bireysel gelişim planı (IDP) uygulanır.",
+    "source_chunks": [
+      "Yetkinlik Gelişimi: Beyaz yaka çalışanlar için yıllık 360 derece performans değerlendirme ve bireysel gelişim planı (IDP) uygulanır."
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "direct",
+    "question": "Martur Fompak İş Sağlığı ve Güvenliği (İSG) kapsamında hangi standardı esas alır ve temel hedefi nedir?",
+    "reference_answer": "ISO 45001 standartları çerçevesinde 'Sıfır İş Kazası' hedeflenir.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "3. İş Sağlığı ve Güvenliği (İSG / OHS)\nISO 45001 standartları çerçevesinde \"Sıfır İş Kazası\" hedeflenir. Near-miss (Ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır.",
+    "source_chunks": [
+      "3. İş Sağlığı ve Güvenliği (İSG / OHS)\nISO 45001 standartları çerçevesinde \"Sıfır İş Kazası\" hedeflenir. Near-miss (Ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır."
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "direct",
+    "question": "Ramak kala (Near-miss) olaylarının raporlanması kimin sorumluluğundadır?",
+    "reference_answer": "Near-miss (Ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Near-miss (Ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır.",
+    "source_chunks": [
+      "Near-miss (Ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır."
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "direct",
+    "question": "İş Zekası (BI) için tanımlanan yıllık Çalışan Devir Oranı (Turnover) hedefi nedir?",
+    "reference_answer": "Çalışan Devir Oranı (Turnover) hedefi yıllık %5'in altındadır (< %5).",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Çalışan Devir Oranı (Turnover) Yıllık < %5",
+    "source_chunks": [
+      "Çalışan Devir Oranı (Turnover) Yıllık < %5"
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "direct",
+    "question": "Mavi yaka ve beyaz yaka çalışanlar için yıllık kişi başı eğitim saati hedefleri nelerdir?",
+    "reference_answer": "Kişi başı eğitim saati hedefi mavi yaka için yılda 24 saatten fazla (> 24 Saat/Yıl), beyaz yaka için ise yılda 40 saatten fazladır (> 40 Saat/Yıl).",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Kişi Başı Eğitim Saati Mavi Yaka: > 24 Saat/Yıl, Beyaz Yaka: > 40 Saat/Yıl",
+    "source_chunks": [
+      "Kişi Başı Eğitim Saati Mavi Yaka: > 24 Saat/Yıl, Beyaz Yaka: > 40 Saat/Yıl"
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "direct",
+    "question": "Üretim hatlarında Polivalans Oranı KPI hedefi nedir?",
+    "reference_answer": "Polivalans Oranı hedefi, üretim hatlarında her operasyon için en az 3 yedek operatör bulunmasıdır.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Polivalans Oranı Üretim hatlarında her operasyon için en az 3 yedek operatör",
+    "source_chunks": [
+      "Polivalans Oranı Üretim hatlarında her operasyon için en az 3 yedek operatör"
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "direct",
+    "question": "Kayıp Zamanlı İş Kazası Oranı (LTIFR) hedefi nedir?",
+    "reference_answer": "Kayıp Zamanlı İş Kazası Oranı (LTIFR) hedefi 0'dır ve sektör ortalamasının altında tutulması amaçlanır.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Kayıp Zamanlı İş Kazası Oranı (LTIFR) Hedef: 0 (Sektör ortalamasının altında tutma)",
+    "source_chunks": [
+      "Kayıp Zamanlı İş Kazası Oranı (LTIFR) Hedef: 0 (Sektör ortalamasının altında tutma)"
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "direct",
+    "question": "Teknik Kılavuzlar ve Üretim Süreçleri belgesinin belge numarası, geçerlilik tarihi ve kapsamı nedir?",
+    "reference_answer": "Belge numarası TECH-2026-003, geçerlilik tarihi 14 Ekim 2026'dır. Kapsamı Poliüretan (Köpük), Kılıf (Dikiş) ve Metal Montaj Hatlarıdır.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Teknik Kılavuzlar ve Üretim Süreçleri\nBelge No: TECH-2026-003\nGeçerlilik Tarihi: 14 Ekim 2026\nKapsam: Poliüretan (Köpük), Kılıf (Dikiş) ve Metal Montaj Hatları",
+    "source_chunks": [
+      "Teknik Kılavuzlar ve Üretim Süreçleri\nBelge No: TECH-2026-003\nGeçerlilik Tarihi: 14 Ekim 2026\nKapsam: Poliüretan (Köpük), Kılıf (Dikiş) ve Metal Montaj Hatları"
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "direct",
+    "question": "Poliüretan (PU) Enjeksiyon sürecinde PLC sistemlerinden hangi veriler anlık çekilir ve kalıp sıcaklığı örneği hangi aralıktadır?",
+    "reference_answer": "Kimyasal karışım oranları, kalıp sıcaklıkları (örneğin 55-65°C arası) ve kürlenme süreleri PLC sistemlerinden anlık çekilir.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Poliüretan (PU) Enjeksiyon: Kimyasal karışım oranları, kalıp sıcaklıkları (örneğin 55-65°C arası) ve kürlenme süreleri PLC sistemlerinden anlık çekilir.",
+    "source_chunks": [
+      "Poliüretan (PU) Enjeksiyon: Kimyasal karışım oranları, kalıp sıcaklıkları (örneğin 55-65°C arası) ve kürlenme süreleri PLC sistemlerinden anlık çekilir."
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "direct",
+    "question": "Kılıf kesim ve dikim sürecinde kesim firesini minimize etmek için hangi sistem kullanılır ve hangi test periyodik yapılır?",
+    "reference_answer": "Kumaş/deri kesim firesini minimize etmek için otomatik CAD/CAM nesting sistemleri kullanılır ve dikiş mukavemeti testleri periyodik olarak yapılır.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Kılıf Kesim ve Dikim: Kumaş/Deri kesim firesini minimize etmek için otomatik CAD/CAM nesting sistemleri kullanılır. Dikiş mukavemeti testleri periyodik yapılır.",
+    "source_chunks": [
+      "Kılıf Kesim ve Dikim: Kumaş/Deri kesim firesini minimize etmek için otomatik CAD/CAM nesting sistemleri kullanılır. Dikiş mukavemeti testleri periyodik yapılır."
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "direct",
+    "question": "Metal karkas ve montaj sürecinde hangi parametreler tolerans sınırları içinde tutulur ve tork verileri nereden gelir?",
+    "reference_answer": "Robotik kaynak istasyonlarında kaynak penetrasyon derinlikleri ve tork sıkma değerleri tolerans sınırları içinde tutulur; tork verileri havalı ve elektrikli tork tabancalarından gelir.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Metal Karkas ve Montaj: Robotik kaynak istasyonlarında kaynak penetrasyon derinlikleri ve tork sıkma değerleri (havalı/elektrikli tork tabancalarından gelen veriler) tolerans sınırları içindedir.",
+    "source_chunks": [
+      "Metal Karkas ve Montaj: Robotik kaynak istasyonlarında kaynak penetrasyon derinlikleri ve tork sıkma değerleri (havalı/elektrikli tork tabancalarından gelen veriler) tolerans sınırları içindedir."
+    ]
+  },
+  {
+    "id": "Q17",
+    "category": "direct",
+    "question": "Toplam Verimli Bakım (TPM) kapsamında makine duruşlarını azaltmak için hangi bakım süreçleri uygulanır?",
+    "reference_answer": "Otonom Bakım, Kestirimci Bakım (titreşim ve termal analiz) ve Planlı Bakım süreçleri uygulanır.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "2. Toplam Verimli Bakım (TPM)\nMakine duruşlarını minimize etmek için Otonom Bakım, Kestirimci Bakım (titreşim ve termal analiz) ve Planlı Bakım süreçleri uygulanır. Kalıp değişim süreleri (SMED) tekli dakikalara indirilmelidir.",
+    "source_chunks": [
+      "2. Toplam Verimli Bakım (TPM)\nMakine duruşlarını minimize etmek için Otonom Bakım, Kestirimci Bakım (titreşim ve termal analiz) ve Planlı Bakım süreçleri uygulanır. Kalıp değişim süreleri (SMED) tekli dakikalara indirilmelidir."
+    ]
+  },
+  {
+    "id": "Q18",
+    "category": "direct",
+    "question": "Bitmiş koltuk ürünleri hangi test ve doğrulama süreçlerine tabi tutulur?",
+    "reference_answer": "Bitmiş ürünler dayanıklılık (ömür testi), H-Noktası ölçümü, yanabilirlik (FMVSS 302) ve vibrasyon/akustik (NVH - Gürültü, Titreşim ve Sertlik) testlerine tabi tutulur.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "3. Test ve Doğrulama\nBitmiş ürünler; dayanıklılık (ömür testi), H-Noktası ölçümü, yanabilirlik (FMVSS 302), ve vibrasyon/akustik (NVH - Gürültü, Titreşim ve Sertlik) testlerine tabi tutulur.",
+    "source_chunks": [
+      "3. Test ve Doğrulama\nBitmiş ürünler; dayanıklılık (ömür testi), H-Noktası ölçümü, yanabilirlik (FMVSS 302), ve vibrasyon/akustik (NVH - Gürültü, Titreşim ve Sertlik) testlerine tabi tutulur."
+    ]
+  },
+  {
+    "id": "Q19",
+    "category": "direct",
+    "question": "OEE (Genel Ekipman Verimliliği) hedefi nedir ve hangi bileşenlerin çarpımıyla hesaplanır?",
+    "reference_answer": "OEE hedefi %85'in üzerindedir (> %85) ve Kullanılabilirlik x Performans x Kalite bileşenleriyle hesaplanır.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "OEE (Genel Ekipman Verimliliği) > %85 (Kullanılabilirlik x Performans x Kalite)",
+    "source_chunks": [
+      "OEE (Genel Ekipman Verimliliği) > %85 (Kullanılabilirlik x Performans x Kalite)"
+    ]
+  },
+  {
+    "id": "Q20",
+    "category": "direct",
+    "question": "Teknik üretim KPI'larına göre Çevrim Süresi (Cycle Time) sapması, Plansız Duruş Oranı ve SMED hedefleri nelerdir?",
+    "reference_answer": "Çevrim Süresi sapması hedeften %2'den az (< %2), Plansız Duruş Oranı toplam çalışma süresinin %3'ünden az (< %3) ve SMED (Kalıp Değiştirme Süresi) 10 dakikanın altındadır (< 10 Dakika).",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Çevrim Süresi (Cycle Time) Sapması Hedef süreden sapma < %2 | Plansız Duruş Oranı Toplam çalışma süresinin < %3'ü | SMED (Kalıp Değiştirme Süresi) < 10 Dakika",
+    "source_chunks": [
+      "Çevrim Süresi (Cycle Time) Sapması Hedef süreden sapma < %2",
+      "Plansız Duruş Oranı Toplam çalışma süresinin < %3'ü\nSMED (Kalıp Değiştirme Süresi) < 10 Dakika"
+    ]
+  },
+  {
+    "id": "Q21",
+    "category": "multi_hop",
+    "question": "Mavi yaka çalışanlar için hem işe başlangıçtaki oryantasyon şartı hem de yıllık kişi başı eğitim saati KPI hedefi nedir?",
+    "reference_answer": "Yeni işe başlayan her mavi yaka çalışan üretime geçmeden önce 5 günlük İSG ve temel kalite oryantasyonundan geçer; ayrıca mavi yaka için yıllık kişi başı eğitim saati hedefi 24 saatten fazladır (> 24 Saat/Yıl).",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Oryantasyon (Onboarding): Yeni işe başlayan her mavi yaka çalışan, üretime geçmeden önce 5 günlük İSG ve temel kalite oryantasyonundan geçer. | Kişi Başı Eğitim Saati Mavi Yaka: > 24 Saat/Yıl, Beyaz Yaka: > 40 Saat/Yıl",
+    "source_chunks": [
+      "Oryantasyon (Onboarding): Yeni işe başlayan her mavi yaka çalışan, üretime geçmeden önce 5 günlük İSG ve temel kalite oryantasyonundan geçer.",
+      "Kişi Başı Eğitim Saati Mavi Yaka: > 24 Saat/Yıl, Beyaz Yaka: > 40 Saat/Yıl"
+    ]
+  },
+  {
+    "id": "Q22",
+    "category": "multi_hop",
+    "question": "Beyaz yaka çalışanlar için uygulanan performans ve gelişim mekanizmaları ile yıllık eğitim saati hedefi nelerdir?",
+    "reference_answer": "Beyaz yaka çalışanlar için yıllık 360 derece performans değerlendirme ve bireysel gelişim planı (IDP) uygulanır; yıllık kişi başı eğitim saati hedefleri ise 40 saatten fazladır (> 40 Saat/Yıl).",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Yetkinlik Gelişimi: Beyaz yaka çalışanlar için yıllık 360 derece performans değerlendirme ve bireysel gelişim planı (IDP) uygulanır. | Kişi Başı Eğitim Saati Mavi Yaka: > 24 Saat/Yıl, Beyaz Yaka: > 40 Saat/Yıl",
+    "source_chunks": [
+      "Yetkinlik Gelişimi: Beyaz yaka çalışanlar için yıllık 360 derece performans değerlendirme ve bireysel gelişim planı (IDP) uygulanır.",
+      "Kişi Başı Eğitim Saati Mavi Yaka: > 24 Saat/Yıl, Beyaz Yaka: > 40 Saat/Yıl"
+    ]
+  },
+  {
+    "id": "Q23",
+    "category": "multi_hop",
+    "question": "Martur Fompak'ın İSG politikası hangi standart çerçevesinde hangi amacı güder ve bu kapsamda BI için tanımlanan LTIFR hedefi nedir?",
+    "reference_answer": "İSG politikası ISO 45001 standartları çerçevesinde 'Sıfır İş Kazası'nı hedefler ve bu kapsamda Kayıp Zamanlı İş Kazası Oranı (LTIFR) hedefi 0 (sektör ortalamasının altında tutma) olarak belirlenmiştir.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "ISO 45001 standartları çerçevesinde \"Sıfır İş Kazası\" hedeflenir. Near-miss (Ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır. | Kayıp Zamanlı İş Kazası Oranı (LTIFR) Hedef: 0 (Sektör ortalamasının altında tutma)",
+    "source_chunks": [
+      "ISO 45001 standartları çerçevesinde \"Sıfır İş Kazası\" hedeflenir. Near-miss (Ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır.",
+      "Kayıp Zamanlı İş Kazası Oranı (LTIFR) Hedef: 0 (Sektör ortalamasının altında tutma)"
+    ]
+  },
+  {
+    "id": "Q24",
+    "category": "multi_hop",
+    "question": "Polivalans kapsamında operatör yetkinliklerinin puanlama skalası nedir ve üretim hatlarında hedeflenen yedek operatör sayısı kaçtır?",
+    "reference_answer": "Polivalans Matrisi'nde operatörlerin farklı istasyonlarda çalışabilme yetkinlikleri 1-4 skalasında puanlanır; Polivalans Oranı KPI hedefi ise üretim hatlarında her operasyon için en az 3 yedek operatör bulunmasıdır.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Polivalans (Çoklu Beceri) Matrisi: Hat dengelemesi ve ergonomi için operatörlerin farklı istasyonlarda çalışabilme yetkinlikleri ölçülür ve puanlanır (1-4 skalası). | Polivalans Oranı Üretim hatlarında her operasyon için en az 3 yedek operatör",
+    "source_chunks": [
+      "Polivalans (Çoklu Beceri) Matrisi: Hat dengelemesi ve ergonomi için operatörlerin farklı istasyonlarda çalışabilme yetkinlikleri ölçülür ve puanlanır (1-4 skalası).",
+      "Polivalans Oranı Üretim hatlarında her operasyon için en az 3 yedek operatör"
+    ]
+  },
+  {
+    "id": "Q25",
+    "category": "multi_hop",
+    "question": "Makine duruşlarını azaltmak için TPM kapsamında uygulanan bakım yaklaşımları nelerdir ve BI KPI tablosundaki plansız duruş oranı hedefi kaçtır?",
+    "reference_answer": "TPM kapsamında Otonom Bakım, Kestirimci Bakım (titreşim ve termal analiz) ve Planlı Bakım süreçleri uygulanır; Plansız Duruş Oranı KPI hedefi ise toplam çalışma süresinin %3'ünün altında (< %3) tutulmasıdır.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Makine duruşlarını minimize etmek için Otonom Bakım, Kestirimci Bakım (titreşim ve termal analiz) ve Planlı Bakım süreçleri uygulanır. | Plansız Duruş Oranı Toplam çalışma süresinin < %3'ü",
+    "source_chunks": [
+      "Makine duruşlarını minimize etmek için Otonom Bakım, Kestirimci Bakım (titreşim ve termal analiz) ve Planlı Bakım süreçleri uygulanır.",
+      "Plansız Duruş Oranı Toplam çalışma süresinin < %3'ü"
+    ]
+  },
+  {
+    "id": "Q26",
+    "category": "multi_hop",
+    "question": "SMED kavramı TPM bölümünde nasıl tanımlanmıştır ve teknik üretim KPI tablosunda SMED için belirlenen sayısal hedef nedir?",
+    "reference_answer": "TPM bölümünde SMED kalıp değişim sürelerinin tekli dakikalara indirilmesi olarak belirtilir; teknik üretim KPI tablosundaki sayısal hedefi ise 10 dakikanın altındadır (< 10 Dakika).",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Kalıp değişim süreleri (SMED) tekli dakikalara indirilmelidir. | SMED (Kalıp Değiştirme Süresi) < 10 Dakika",
+    "source_chunks": [
+      "Kalıp değişim süreleri (SMED) tekli dakikalara indirilmelidir.",
+      "SMED (Kalıp Değiştirme Süresi) < 10 Dakika"
+    ]
+  },
+  {
+    "id": "Q27",
+    "category": "multi_hop",
+    "question": "Koltuk üretim süreçlerinin veri modelinde boyut (Dimension) tablosu olarak kırılımlandırılması gereken üç ana kolu nelerdir ve bitmiş ürünlere hangi doğrulama testleri uygulanır?",
+    "reference_answer": "Koltuk üretim süreçlerinin üç ana kolu Poliüretan (PU) Enjeksiyon, Kılıf Kesim ve Dikim ile Metal Karkas ve Montajdır. Bitmiş ürünlere ise dayanıklılık (ömür testi), H-Noktası ölçümü, yanabilirlik (FMVSS 302) ve vibrasyon/akustik (NVH) testleri uygulanır.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Koltuk üretim süreçleri üç ana kolda yürütülür ve veri modelinizde boyut (Dimension) tabloları olarak kırılımlandırılmalıdır: Poliüretan (PU) Enjeksiyon, Kılıf Kesim ve Dikim, Metal Karkas ve Montaj | Bitmiş ürünler; dayanıklılık (ömür testi), H-Noktası ölçümü, yanabilirlik (FMVSS 302), ve vibrasyon/akustik (NVH - Gürültü, Titreşim ve Sertlik) testlerine tabi tutulur.",
+    "source_chunks": [
+      "Koltuk üretim süreçleri üç ana kolda yürütülür ve veri modelinizde boyut (Dimension) tabloları olarak kırılımlandırılmalıdır:\n• Poliüretan (PU) Enjeksiyon...\n• Kılıf Kesim ve Dikim...\n• Metal Karkas ve Montaj...",
+      "Bitmiş ürünler; dayanıklılık (ömür testi), H-Noktası ölçümü, yanabilirlik (FMVSS 302), ve vibrasyon/akustik (NVH - Gürültü, Titreşim ve Sertlik) testlerine tabi tutulur."
+    ]
+  },
+  {
+    "id": "Q28",
+    "category": "multi_hop",
+    "question": "Martur Fompak'ın hem İK ve Etik Politikaları hem de Teknik Kılavuzlar ve Üretim Süreçleri belgelerinin belge numaraları ve geçerlilik tarihleri nelerdir?",
+    "reference_answer": "İnsan Kaynakları ve Etik Politikaları belgesinin numarası HR-2026-002, Teknik Kılavuzlar ve Üretim Süreçleri belgesinin numarası ise TECH-2026-003'tür. Her iki belgenin de geçerlilik tarihi 14 Ekim 2026'dır.",
+    "source_documents": ["MarturFompak2.pdf", "MarturFompak3.pdf"],
+    "source_chunk": "İnsan Kaynakları ve Etik Politikaları Belge No: HR-2026-002 Geçerlilik Tarihi: 14 Ekim 2026 | Teknik Kılavuzlar ve Üretim Süreçleri Belge No: TECH-2026-003 Geçerlilik Tarihi: 14 Ekim 2026",
+    "source_chunks": [
+      "İnsan Kaynakları ve Etik Politikaları\nBelge No: HR-2026-002\nGeçerlilik Tarihi: 14 Ekim 2026",
+      "Teknik Kılavuzlar ve Üretim Süreçleri\nBelge No: TECH-2026-003\nGeçerlilik Tarihi: 14 Ekim 2026"
+    ]
+  },
+  {
+    "id": "Q29",
+    "category": "multi_hop",
+    "question": "Hem İK hem de Teknik Üretim BI KPI'ları arasında yüzde (%) cinsinden tanımlanan hedefler hangileridir?",
+    "reference_answer": "Yüzde cinsinden tanımlanan BI KPI hedefleri şunlardır: Çalışan Devir Oranı (Turnover) yıllık < %5, OEE (Genel Ekipman Verimliliği) > %85, Çevrim Süresi (Cycle Time) Sapması hedeften < %2 ve Plansız Duruş Oranı toplam çalışma süresinin < %3'ü.",
+    "source_documents": ["MarturFompak2.pdf", "MarturFompak3.pdf"],
+    "source_chunk": "Çalışan Devir Oranı (Turnover) Yıllık < %5 | OEE (Genel Ekipman Verimliliği) > %85 | Çevrim Süresi (Cycle Time) Sapması Hedef süreden sapma < %2 | Plansız Duruş Oranı Toplam çalışma süresinin < %3'ü",
+    "source_chunks": [
+      "Çalışan Devir Oranı (Turnover) Yıllık < %5",
+      "OEE (Genel Ekipman Verimliliği) > %85 (Kullanılabilirlik x Performans x Kalite)\nÇevrim Süresi (Cycle Time) Sapması Hedef süreden sapma < %2",
+      "Plansız Duruş Oranı Toplam çalışma süresinin < %3'ü"
+    ]
+  },
+  {
+    "id": "Q30",
+    "category": "multi_hop",
+    "question": "Poliüretan enjeksiyon hattında PLC'den anlık çekilen veriler nelerdir ve bu hattın da dahil olduğu teknik üretimde OEE ile çevrim süresi sapması hedefleri kaçtır?",
+    "reference_answer": "Poliüretan enjeksiyonda kimyasal karışım oranları, kalıp sıcaklıkları (örneğin 55-65°C arası) ve kürlenme süreleri PLC'den anlık çekilir. Teknik üretimde OEE hedefi > %85, çevrim süresi sapması hedefi ise < %2'dir.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Poliüretan (PU) Enjeksiyon: Kimyasal karışım oranları, kalıp sıcaklıkları (örneğin 55-65°C arası) ve kürlenme süreleri PLC sistemlerinden anlık çekilir. | OEE (Genel Ekipman Verimliliği) > %85 | Çevrim Süresi (Cycle Time) Sapması Hedef süreden sapma < %2",
+    "source_chunks": [
+      "Poliüretan (PU) Enjeksiyon: Kimyasal karışım oranları, kalıp sıcaklıkları (örneğin 55-65°C arası) ve kürlenme süreleri PLC sistemlerinden anlık çekilir.",
+      "OEE (Genel Ekipman Verimliliği) > %85 (Kullanılabilirlik x Performans x Kalite)\nÇevrim Süresi (Cycle Time) Sapması Hedef süreden sapma < %2"
+    ]
+  },
+  {
+    "id": "Q31",
+    "category": "multi_hop",
+    "question": "Kılıf kesim ve dikim aşamasında yapılan kalite testi ile bitmiş ürünlere uygulanan yanabilirlik testi standardı hangileridir?",
+    "reference_answer": "Kılıf kesim ve dikim aşamasında dikiş mukavemeti testleri periyodik olarak yapılır; bitmiş ürünlere ise FMVSS 302 yanabilirlik testi uygulanır.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Kılıf Kesim ve Dikim: Kumaş/Deri kesim firesini minimize etmek için otomatik CAD/CAM nesting sistemleri kullanılır. Dikiş mukavemeti testleri periyodik yapılır. | Bitmiş ürünler; dayanıklılık (ömür testi), H-Noktası ölçümü, yanabilirlik (FMVSS 302), ve vibrasyon/akustik (NVH - Gürültü, Titreşim ve Sertlik) testlerine tabi tutulur.",
+    "source_chunks": [
+      "Kılıf Kesim ve Dikim: Kumaş/Deri kesim firesini minimize etmek için otomatik CAD/CAM nesting sistemleri kullanılır. Dikiş mukavemeti testleri periyodik yapılır.",
+      "Bitmiş ürünler; dayanıklılık (ömür testi), H-Noktası ölçümü, yanabilirlik (FMVSS 302), ve vibrasyon/akustik (NVH - Gürültü, Titreşim ve Sertlik) testlerine tabi tutulur."
+    ]
+  },
+  {
+    "id": "Q32",
+    "category": "multi_hop",
+    "question": "Metal karkas ve montaj istasyonlarında izlenen tolerans verileri nelerdir ve üretim hatlarında hedeflenen plansız duruş oranı kaçtır?",
+    "reference_answer": "Metal karkas ve montaj istasyonlarında robotik kaynak penetrasyon derinlikleri ve havalı/elektrikli tork tabancalarından gelen tork sıkma değerleri izlenir; plansız duruş oranı hedefi toplam çalışma süresinin %3'ünden azdır (< %3).",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Metal Karkas ve Montaj: Robotik kaynak istasyonlarında kaynak penetrasyon derinlikleri ve tork sıkma değerleri (havalı/elektrikli tork tabancalarından gelen veriler) tolerans sınırları içindedir. | Plansız Duruş Oranı Toplam çalışma süresinin < %3'ü",
+    "source_chunks": [
+      "Metal Karkas ve Montaj: Robotik kaynak istasyonlarında kaynak penetrasyon derinlikleri ve tork sıkma değerleri (havalı/elektrikli tork tabancalarından gelen veriler) tolerans sınırları içindedir.",
+      "Plansız Duruş Oranı Toplam çalışma süresinin < %3'ü"
+    ]
+  },
+  {
+    "id": "Q33",
+    "category": "multi_hop",
+    "question": "Üretim hatlarında görev alan operatörlerle ilgili olarak hem oryantasyon süresi, hem polivalans yedek operatör hedefi hem de kalıp değiştirme (SMED) süre hedefi nelerdir?",
+    "reference_answer": "Yeni başlayan mavi yaka çalışanlar üretime geçmeden önce 5 günlük İSG ve temel kalite oryantasyonundan geçer, üretim hatlarında her operasyon için en az 3 yedek operatör hedeflenir ve SMED (kalıp değiştirme süresi) hedefi 10 dakikanın altındadır (< 10 Dakika).",
+    "source_documents": ["MarturFompak2.pdf", "MarturFompak3.pdf"],
+    "source_chunk": "Yeni işe başlayan her mavi yaka çalışan, üretime geçmeden önce 5 günlük İSG ve temel kalite oryantasyonundan geçer. | Polivalans Oranı Üretim hatlarında her operasyon için en az 3 yedek operatör | SMED (Kalıp Değiştirme Süresi) < 10 Dakika",
+    "source_chunks": [
+      "Oryantasyon (Onboarding): Yeni işe başlayan her mavi yaka çalışan, üretime geçmeden önce 5 günlük İSG ve temel kalite oryantasyonundan geçer.",
+      "Polivalans Oranı Üretim hatlarında her operasyon için en az 3 yedek operatör",
+      "SMED (Kalıp Değiştirme Süresi) < 10 Dakika"
+    ]
+  },
+  {
+    "id": "Q34",
+    "category": "multi_hop",
+    "question": "İSG kapsamında near-miss (ramak kala) raporlaması kimin sorumluluğundadır ve Kayıp Zamanlı İş Kazası Oranı (LTIFR) hedefi nedir?",
+    "reference_answer": "Near-miss (ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır ve Kayıp Zamanlı İş Kazası Oranı (LTIFR) hedefi 0 (sektör ortalamasının altında tutma) olarak belirlenmiştir.",
+    "source_documents": ["MarturFompak2.pdf"],
+    "source_chunk": "Near-miss (Ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır. | Kayıp Zamanlı İş Kazası Oranı (LTIFR) Hedef: 0 (Sektör ortalamasının altında tutma)",
+    "source_chunks": [
+      "Near-miss (Ramak kala) olaylarının raporlanması tüm çalışanların sorumluluğundadır.",
+      "Kayıp Zamanlı İş Kazası Oranı (LTIFR) Hedef: 0 (Sektör ortalamasının altında tutma)"
+    ]
+  },
+  {
+    "id": "Q35",
+    "category": "multi_hop",
+    "question": "Kestirimci bakımda kullanılan analiz yöntemleri ile bitmiş ürünlere uygulanan NVH testinin açılımı nelerdir?",
+    "reference_answer": "Kestirimci bakımda titreşim ve termal analiz kullanılır; NVH testinin açılımı ise Gürültü, Titreşim ve Sertlik (vibrasyon/akustik) testidir.",
+    "source_documents": ["MarturFompak3.pdf"],
+    "source_chunk": "Kestirimci Bakım (titreşim ve termal analiz) | vibrasyon/akustik (NVH - Gürültü, Titreşim ve Sertlik) testlerine tabi tutulur.",
+    "source_chunks": [
+      "Makine duruşlarını minimize etmek için Otonom Bakım, Kestirimci Bakım (titreşim ve termal analiz) ve Planlı Bakım süreçleri uygulanır.",
+      "Bitmiş ürünler; dayanıklılık (ömür testi), H-Noktası ölçümü, yanabilirlik (FMVSS 302), ve vibrasyon/akustik (NVH - Gürültü, Titreşim ve Sertlik) testlerine tabi tutulur."
+    ]
+  },
+  {
+    "id": "Q36",
+    "category": "unanswerable",
+    "question": "Martur Fompak çalışanlarının yıllık ücretli izin gün sayısı ve kıdeme göre izin artış tablosu nedir?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  },
+  {
+    "id": "Q37",
+    "category": "unanswerable",
+    "question": "Beyaz yaka çalışanlar haftada kaç gün uzaktan (hibrit) çalışabilmektedir?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  },
+  {
+    "id": "Q38",
+    "category": "unanswerable",
+    "question": "Martur Fompak'ın 2026 yılı toplam cirosu ve ihracat oranı nedir?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  },
+  {
+    "id": "Q39",
+    "category": "unanswerable",
+    "question": "Poliüretan enjeksiyon hatlarında kullanılan poliol ve izosiyanat hammaddelerinin tedarikçileri hangi firmalardır?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  },
+  {
+    "id": "Q40",
+    "category": "unanswerable",
+    "question": "Martur Fompak'ın Bursa ve Kütahya fabrikalarındaki toplam çalışan sayısı ve vardiya saatleri nelerdir?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  },
+  {
+    "id": "Q41",
+    "category": "unanswerable",
+    "question": "Çalışanlara sağlanan günlük yemek kartı ücreti ve servis güzergahları nelerdir?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  },
+  {
+    "id": "Q42",
+    "category": "unanswerable",
+    "question": "Kılıf dikim hatlarında kullanılan endüstriyel dikiş makinelerinin marka ve modeli nedir?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  },
+  {
+    "id": "Q43",
+    "category": "unanswerable",
+    "question": "Şirket içi etik ihlal bildirim hattının telefon numarası ve e-posta adresi nedir?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  },
+  {
+    "id": "Q44",
+    "category": "unanswerable",
+    "question": "Metal karkas robotik kaynak hücrelerinde kullanılan koruyucu gaz karışım oranı ve kaynak akımı kaç amperdir?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  },
+  {
+    "id": "Q45",
+    "category": "unanswerable",
+    "question": "Martur Fompak'ın IATF 16949 kalite yönetim sistemi sertifikasının bir sonraki denetim tarihi nedir?",
+    "reference_answer": "Bu konu hakkında dökümanlarda bilgi bulamadım.",
+    "source_documents": [],
+    "source_chunk": "",
+    "source_chunks": []
+  }
+]

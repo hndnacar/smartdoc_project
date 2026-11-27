@@ -18,3 +18,7 @@ env/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Evaluation cache
+eval/.cache/
+

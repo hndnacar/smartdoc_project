@@ -210,7 +210,7 @@
   },
   {
     "id": "Q20",
-    "category": "direct",
+    "category": "multi_hop",
     "question": "Teknik üretim KPI'larına göre Çevrim Süresi (Cycle Time) sapması, Plansız Duruş Oranı ve SMED hedefleri nelerdir?",
     "reference_answer": "Çevrim Süresi sapması hedeften %2'den az (< %2), Plansız Duruş Oranı toplam çalışma süresinin %3'ünden az (< %3) ve SMED (Kalıp Değiştirme Süresi) 10 dakikanın altındadır (< 10 Dakika).",
     "source_documents": ["MarturFompak3.pdf"],

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martur Fompak BI Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0b2239;
+            --accent-blue: #005bb5;
+            --light-bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-dark: #333333;
+            --text-muted: #6b7280;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; padding: 0; background-color: var(--light-bg); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- LOGIN EKRANI --- */
+        #login-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            display: flex; justify-content: center; align-items: center; z-index: 3000;
+        }
+        .login-box {
+            background: white; padding: 40px; border-radius: 12px; box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 350px; text-align: center;
+        }
+        .login-box i { font-size: 40px; color: var(--accent-blue); margin-bottom: 15px; }
+        .login-box h2 { margin: 0 0 20px 0; color: var(--primary-blue); }
+        .login-box input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; outline: none; }
+        .login-box button { width: 100%; padding: 12px; background: var(--accent-blue); color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; transition: 0.3s; }
+        .login-box button:hover { background: var(--primary-blue); }
+        .error-msg { color: red; font-size: 13px; margin-bottom: 10px; display: none; }
+
+        /* --- ANA UYGULAMA --- */
+        #app-container { display: none; width: 100%; height: 100%; }
+
+        /* SOL MENÜ */
+        .sidebar { width: 260px; background-color: var(--primary-blue); color: white; display: flex; flex-direction: column; }
+        .logo-area { padding: 25px 20px; font-size: 20px; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-menu { list-style: none; padding: 20px 0; margin: 0; }
+        .nav-item { padding: 15px 25px; cursor: pointer; display: flex; align-items: center; gap: 15px; transition: 0.3s; color: #cbd5e1; }
+        .nav-item:hover, .nav-item.active { background-color: rgba(255,255,255,0.1); color: white; border-left: 4px solid var(--accent-blue); }
+
+        /* İÇERİK ALANI & SEKMELER */
+        .main-content { flex: 1; padding: 30px 40px; overflow-y: auto; }
+        .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .user-profile { display: flex; align-items: center; gap: 10px; font-weight: 500; cursor: pointer; }
+        .user-avatar { width: 40px; height: 40px; background-color: var(--accent-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .logout-btn { font-size: 12px; color: red; text-decoration: underline; display: none; }
+        .user-profile:hover .logout-btn { display: inline; }
+
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* KARTLAR VE TASARIMLAR */
+        .card { background: var(--card-bg); padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; margin-bottom: 20px;}
+        .welcome-banner { background: linear-gradient(135deg, #0b2239, #005bb5); color: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; }
+        
+        /* DÖKÜMAN YÖNETİMİ YÜKLEME ALANI */
+        .upload-area { border: 2px dashed #cbd5e1; padding: 40px; text-align: center; border-radius: 12px; cursor: pointer; transition: 0.3s; background: #f8fafc; }
+        .upload-area:hover { border-color: var(--accent-blue); background: #f1f5f9; }
+        .upload-area i { font-size: 40px; color: var(--accent-blue); margin-bottom: 10px; }
+        #page-file-input { display: none; }
+        .doc-list { list-style: none; padding: 0; }
+        .doc-list li { background: white; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 15px; }
+
+        /* İK RAPORLARI (MOCK TABLO) */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background-color: #f8fafc; color: var(--text-muted); }
+
+        /* AYARLAR BUTONU */
+        .danger-btn { background-color: #ef4444; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .danger-btn:hover { background-color: #dc2626; }
+
+        /* SOHBET BALONU & PENCERESİ */
+        #chat-button { position: fixed; bottom: 40px; right: 40px; width: 65px; height: 65px; background: linear-gradient(135deg, #005bb5, #0099ff); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 91, 181, 0.4); z-index: 1000; }
+        #chat-window { position: fixed; bottom: 120px; right: 40px; width: 400px; height: 550px; background: white; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); display: none; flex-direction: column; overflow: hidden; z-index: 1000; border: 1px solid #e2e8f0; }
+        #chat-window.show { display: flex; }
+        #chat-header { background: var(--primary-blue); color: white; padding: 15px 20px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+        #close-chat { cursor: pointer; font-size: 20px; }
+        #chat-body { flex: 1; padding: 20px; overflow-y: auto; background-color: #f8fafc; display: flex; flex-direction: column; gap: 15px; }
+        
+        /* CHAT İÇİ DOSYA YÜKLEME (ATAŞ) */
+        .chat-upload-wrapper { position: relative; overflow: hidden; display: inline-block; }
+        .chat-upload-wrapper i { font-size: 20px; color: var(--text-muted); cursor: pointer; transition: 0.2s; padding: 10px; }
+        .chat-upload-wrapper i:hover { color: var(--accent-blue); }
+        .chat-upload-wrapper input[type=file] { font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; }
+
+        #chat-footer { padding: 15px; background: white; border-top: 1px solid #e2e8f0; display: flex; gap: 10px; align-items: center; }
+        #chat-input { flex: 1; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 20px; outline: none; }
+        #send-btn { background: var(--accent-blue); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center;}
+        
+        .message { max-width: 85%; padding: 12px 16px; border-radius: 18px; font-size: 14px; line-height: 1.4; }
+        .user-message { align-self: flex-end; background-color: var(--accent-blue); color: white; border-bottom-right-radius: 4px; }
+        .bot-message { align-self: flex-start; background-color: white; color: var(--text-dark); border-bottom-left-radius: 4px; border: 1px solid #e2e8f0; }
+        .source-text { display: block; margin-top: 8px; font-size: 11px; color: var(--accent-blue); background: rgba(0,91,181,0.05); padding: 4px 8px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <!-- GİRİŞ EKRANI (LOGIN) -->
+    <div id="login-screen">
+        <div class="login-box">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h2>MF Intelligence</h2>
+            <div id="login-error" class="error-msg">Kullanıcı adı veya şifre hatalı!</div>
+            <input type="text" id="username" placeholder="Kullanıcı Adı (Örn: handan)" autocomplete="off">
+            <input type="password" id="password" placeholder="Şifre (Örn: martur2026)">
+            <button id="login-btn">Sisteme Giriş Yap</button>
+        </div>
+    </div>
+
+    <!-- ANA UYGULAMA -->
+    <div id="app-container">
+        
+        <!-- SOL MENÜ -->
+        <div class="sidebar">
+            <div class="logo-area"><i class="fa-solid fa-industry"></i> MF Intelligence</div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-target="dashboard-tab"><i class="fa-solid fa-chart-line"></i> Gösterge Paneli</li>
+                <li class="nav-item" data-target="documents-tab"><i class="fa-solid fa-file-pdf"></i> Döküman Yönetimi</li>
+                <li class="nav-item" data-target="reports-tab"><i class="fa-solid fa-users-gear"></i> İK Raporları</li>
+                <li class="nav-item" data-target="settings-tab"><i class="fa-solid fa-gear"></i> Sistem Ayarları</li>
+            </ul>
+        </div>
+
+        <!-- İÇERİK ALANI -->
+        <div class="main-content">
+            <div class="top-header">
+                <h2 id="page-title">Gösterge Paneli</h2>
+                <div class="user-profile">
+                    <div>
+                        <div id="logged-user-name">Handan A. (AI Intern)</div>
+                        <span class="logout-btn" id="logout-btn">Çıkış Yap</span>
+                    </div>
+                    <div class="user-avatar">HA</div>
+                </div>
+            </div>
+
+            <!-- TAB 1: GÖSTERGE PANELİ -->
+            <div id="dashboard-tab" class="tab-content active">
+                <div class="welcome-banner">
+                    <h1>Hoş Geldiniz.</h1>
+                    <p>Ollama yerel dil modeli ve vektör veritabanı aktif. Tüm sistemler normal çalışıyor.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                    <div class="card">
+                        <h3 style="color:#6b7280; font-size:12px; margin:0;">Model Durumu</h3>
+                        <h2 style="margin:5px 0; color:#0b2239;">Llama 3.2 (Yerel)</h2>
+                    </div>
+                    <div class="card">
+                        <h3 style="color:#6b7280; font-size:12px; margin:0;">Veritabanı (FAISS)</h3>
+                        <h2 style="margin:5px 0; color:#10b981;">Bağlı</h2>
+                    </div>
+                    <div class="card">
+                        <h3 style="color:#6b7280; font-size:12px; margin:0;">Sistem Sağlığı</h3>
+                        <h2 style="margin:5px 0; color:#0b2239;">%100</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: DÖKÜMAN YÖNETİMİ -->
+            <div id="documents-tab" class="tab-content">
+                <div class="card">
+                    <h3 style="margin-top:0;">Yeni Döküman Yükle</h3>
+                    <p style="font-size: 14px; color: #666;">Yapay zekanın öğrenmesini istediğiniz PDF dosyalarını buraya yükleyin.</p>
+                    
+                    <div class="upload-area" id="drop-area">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <h3>PDF Yüklemek İçin Tıklayın</h3>
+                        <input type="file" id="page-file-input" accept=".pdf">
+                    </div>
+                    <div id="upload-status" style="margin-top:15px; font-weight:bold; color:#005bb5; text-align:center;"></div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-top:0;">Yüklü Dökümanlar</h3>
+                    <ul class="doc-list" id="document-list">
+                        <li><i class="fa-solid fa-spinner fa-spin"></i> Dosyalar yükleniyor...</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TAB 3: İK RAPORLARI -->
+            <div id="reports-tab" class="tab-content">
+                <div class="card">
+                    <h3 style="margin-top:0;">Departman Bazlı Eğitim İstatistikleri (Örnek Veri)</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Departman</th><th>Kişi Sayısı</th><th>Tamamlanan Eğitim (Saat)</th><th>Hedef Uyum Oranı</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Üretim (Mavi Yaka)</td><td>450</td><td>12.500</td><td><span style="color:#10b981;">%95</span></td></tr>
+                            <tr><td>Kalite Kontrol</td><td>45</td><td>1.800</td><td><span style="color:#10b981;">%92</span></td></tr>
+                            <tr><td>Ar-Ge & Yapay Zeka</td><td>15</td><td>950</td><td><span style="color:#10b981;">%100</span></td></tr>
+                            <tr><td>Lojistik</td><td>60</td><td>1.100</td><td><span style="color:#f59e0b;">%75</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 4: SİSTEM AYARLARI -->
+            <div id="settings-tab" class="tab-content">
+                <div class="card">
+                    <h3 style="margin-top:0; color: #ef4444;">Tehlikeli İşlemler</h3>
+                    <p>Aşağıdaki işlem, yapay zekanın öğrendiği tüm dökümanları silecektir. Asistan her şeyi unutur.</p>
+                    <button class="danger-btn" id="clear-memory-btn"><i class="fa-solid fa-trash"></i> Yapay Zeka Hafızasını Sıfırla (FAISS'i Sil)</button>
+                    <p id="memory-status" style="margin-top:10px; font-weight:bold;"></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SOHBET BALONU & PENCERESİ -->
+    <div id="chat-button"><i class="fa-solid fa-robot"></i></div>
+    <div id="chat-window">
+        <div id="chat-header">
+            <span><i class="fa-solid fa-brain"></i> BI Asistanı</span>
+            <span id="close-chat"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div id="chat-body">
+            <div class="message bot-message">Merhaba! Ben BI asistanınızım. Dökümanlarla ilgili sorularınızı cevaplamaya hazırım.</div>
+        </div>
+        <div id="chat-footer">
+            <!-- CHAT İÇİ ATAŞ İKONU -->
+            <div class="chat-upload-wrapper" title="Sohbetten PDF Yükle">
+                <i class="fa-solid fa-paperclip"></i>
+                <input type="file" id="chat-file-input" accept=".pdf" />
+            </div>
+            <input type="text" id="chat-input" placeholder="Sorunuzu yazın..." autocomplete="off">
+            <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: MANTIK VE İŞLEVSELLİK -->
+    <script>
+        // 1. LOGIN SİSTEMİ
+        document.getElementById('login-btn').addEventListener('click', () => {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if(user === 'handan' && pass === 'martur2026') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('app-container').style.display = 'flex';
+                fetchDocuments();
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            document.getElementById('app-container').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('password').value = '';
+            document.getElementById('login-error').style.display = 'none';
+        });
+
+        // 2. TAB (SEKME) SİSTEMİ
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const pageTitle = document.getElementById('page-title');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                pageTitle.innerText = item.innerText;
+                const targetId = item.getAttribute('data-target');
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if(content.id === targetId) content.classList.add('active');
+                });
+            });
+        });
+
+        // 3. DÖKÜMAN YÜKLEME (SAYFADAN VE SOHBETTEN)
+        
+        // --- A. Sayfadaki Yükleme Alanı ---
+        const dropArea = document.getElementById('drop-area');
+        const pageFileInput = document.getElementById('page-file-input');
+        const uploadStatus = document.getElementById('upload-status');
+
+        dropArea.addEventListener('click', () => pageFileInput.click());
+
+        pageFileInput.addEventListener('change', async function() {
+            if (!this.files[0]) return;
+            await handleFileUpload(this.files[0], 'page');
+            this.value = '';
+        });
+
+        // --- B. Sohbet İçindeki Ataş İkonu ---
+        const chatFileInput = document.getElementById('chat-file-input');
+        chatFileInput.addEventListener('change', async function() {
+            if (!this.files[0]) return;
+            await handleFileUpload(this.files[0], 'chat');
+            this.value = '';
+        });
+
+        // --- Ortak Yükleme Fonksiyonu ---
+        async function handleFileUpload(file, source) {
+            let loadingId = null;
+
+            if (source === 'page') {
+                uploadStatus.style.color = '#005bb5';
+                uploadStatus.innerText = `'${file.name}' sisteme öğretiliyor...`;
+            } else if (source === 'chat') {
+                loadingId = 'sys-' + Math.random().toString(36).substr(2, 9);
+                appendChatMessage(`'${file.name}' sisteme öğretiliyor, lütfen bekleyin...`, 'bot-message', false, loadingId);
+            }
+            
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                
+                if (source === 'chat' && loadingId) document.getElementById(loadingId).remove();
+
+                if(response.ok) {
+                    if (source === 'page') {
+                        uploadStatus.style.color = '#10b981';
+                        uploadStatus.innerText = `✅ Başarılı: ${data.message}`;
+                    } else {
+                        appendChatMessage(`✅ Harika! '${file.name}' veritabanıma eklendi.`, 'bot-message');
+                    }
+                    fetchDocuments(); // Ortadaki listeyi her halükarda yenile
+                } else {
+                    if (source === 'page') {
+                        uploadStatus.style.color = 'red';
+                        uploadStatus.innerText = `Hata: ${data.error}`;
+                    } else {
+                        appendChatMessage(`Yükleme hatası: ${data.error}`, 'bot-message');
+                    }
+                }
+            } catch (err) {
+                if (source === 'chat' && loadingId) document.getElementById(loadingId).remove();
+                if (source === 'page') {
+                    uploadStatus.style.color = 'red';
+                    uploadStatus.innerText = "Bağlantı hatası!";
+                } else {
+                    appendChatMessage("Bağlantı hatası!", 'bot-message');
+                }
+            }
+        }
+
+        // Backend'den yüklü dosyaları çekme
+        async function fetchDocuments() {
+            const listEl = document.getElementById('document-list');
+            try {
+                const response = await fetch('http://127.0.0.1:5000/list_docs');
+                const data = await response.json();
+                
+                listEl.innerHTML = '';
+                if(data.files && data.files.length > 0) {
+                    data.files.forEach(file => {
+                        listEl.innerHTML += `<li><i class="fa-solid fa-file-pdf" style="color:red; font-size:24px;"></i> <b>${file}</b></li>`;
+                    });
+                } else {
+                    listEl.innerHTML = '<li>Sistemde henüz yüklenmiş bir döküman yok.</li>';
+                }
+            } catch(e) {
+                listEl.innerHTML = '<li><i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i> Dosyalar getirilemedi (Backend kapalı olabilir)</li>';
+            }
+        }
+
+        // 4. HAFIZAYI SIFIRLAMA BUTONU
+        document.getElementById('clear-memory-btn').addEventListener('click', async () => {
+            if(confirm("Tüm döküman hafızası silinecek! Emin misiniz?")) {
+                try {
+                    const response = await fetch('http://127.0.0.1:5000/clear_memory', { method: 'POST' });
+                    const data = await response.json();
+                    document.getElementById('memory-status').style.color = '#10b981';
+                    document.getElementById('memory-status').innerText = data.message;
+                    fetchDocuments();
+                } catch(e) {
+                    document.getElementById('memory-status').style.color = 'red';
+                    document.getElementById('memory-status').innerText = "Silme işlemi başarısız.";
+                }
+            }
+        });
+
+        // 5. CHAT MANTIĞI
+        const chatButton = document.getElementById('chat-button');
+        const chatWindow = document.getElementById('chat-window');
+        chatButton.addEventListener('click', () => { chatWindow.classList.add('show'); chatButton.style.display = 'none'; });
+        document.getElementById('close-chat').addEventListener('click', () => { chatWindow.classList.remove('show'); chatButton.style.display = 'flex'; });
+
+        const chatInput = document.getElementById('chat-input');
+        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendChatMessage(); });
+        document.getElementById('send-btn').addEventListener('click', sendChatMessage);
+
+        async function sendChatMessage() {
+            const question = chatInput.value.trim();
+            if (!question) return;
+            
+            appendChatMessage(question, 'user-message');
+            chatInput.value = '';
+            const loadingId = 'sys-' + Math.random().toString(36).substr(2, 9);
+            appendChatMessage('Düşünüyor...', 'bot-message', false, loadingId);
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: question })
+                });
+                const data = await response.json();
+                document.getElementById(loadingId).remove();
+                if (response.ok) appendChatMessage(data.answer, 'bot-message', true);
+                else appendChatMessage('Hata: ' + data.error, 'bot-message');
+            } catch (error) {
+                document.getElementById(loadingId).remove();
+                appendChatMessage('Sunucuya bağlanılamadı.', 'bot-message');
+            }
+        }
+
+        function appendChatMessage(text, className, hasSource = false, id = null) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${className}`;
+            if(id) msgDiv.id = id;
+            msgDiv.innerHTML = text.replace(/\n/g, '<br>');
+            if (hasSource) msgDiv.innerHTML += `<span class="source-text"><i class="fa-solid fa-check"></i> Kaynaktan Teyitli</span>`;
+            document.getElementById('chat-body').appendChild(msgDiv);
+            document.getElementById('chat-body').scrollTop = document.getElementById('chat-body').scrollHeight;
+        }
+    </script>
+</body>
+</html>

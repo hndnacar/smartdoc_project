@@ -193,6 +193,7 @@ def init_gemini_ragas_metrics(
     cache_dir: Path = DEFAULT_CACHE_DIR,
 ):
     """Gemini judge LLM ve 4 RAGAS metriğini başlatır."""
+    import instructor
     from google import genai
     from ragas.cache import DiskCacheBackend
     from ragas.embeddings import HuggingFaceEmbeddings as RagasHFEmbeddings
@@ -209,12 +210,13 @@ def init_gemini_ragas_metrics(
         cache_dir.mkdir(parents=True, exist_ok=True)
         cache = DiskCacheBackend(cache_dir=str(cache_dir))
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
     judge_llm = llm_factory(
         model=gemini_model,
         provider="google",
         client=client,
         adapter="instructor",
+        mode=instructor.Mode.GENAI_STRUCTURED_OUTPUTS,
         cache=cache,
     )
     ragas_embeddings = RagasHFEmbeddings(
@@ -236,7 +238,7 @@ def init_gemini_ragas_metrics(
 def score_with_retry(
     metric,
     kwargs: Dict[str, Any],
-    max_retries: int = 4,
+    max_retries: int = 6,
     base_delay: float = 2.0,
 ) -> Tuple[Optional[float], Optional[str]]:
     """Rate limit (429) ve geçici ağ hatalarına karşı üstel geri çekilmeli skorlama."""
@@ -248,25 +250,34 @@ def score_with_retry(
         except Exception as exc:
             last_error = f"{type(exc).__name__}: {exc}"
             err_lower = last_error.lower()
-            is_retryable = any(
+            is_rate_limit = any(
+                token in err_lower
+                for token in ("429", "resource_exhausted", "rate", "quota", "too many requests")
+            )
+            is_retryable = is_rate_limit or any(
                 token in err_lower
                 for token in (
-                    "429",
-                    "resource_exhausted",
-                    "rate",
-                    "quota",
                     "timeout",
                     "temporarily",
                     "503",
                     "500",
+                    "502",
+                    "504",
                     "connection",
                 )
             )
             if attempt < max_retries and is_retryable:
-                wait_s = base_delay * (2 ** (attempt - 1))
+                if is_rate_limit:
+                    m_retry = re.search(r"retry\s+in\s+(\d+(?:\.\d+)?)s", err_lower)
+                    if m_retry:
+                        wait_s = min(120.0, float(m_retry.group(1)) + 3.0)
+                    else:
+                        wait_s = min(90.0, 15.0 * attempt)
+                else:
+                    wait_s = base_delay * (2 ** (attempt - 1))
                 print(
-                    f"    [Retry {attempt}/{max_retries}] {metric.name} hata aldı, "
-                    f"{wait_s:.1f}s bekleniyor..."
+                    f"    [Retry {attempt}/{max_retries}] {metric.name} hata aldı "
+                    f"({'429/rate-limit' if is_rate_limit else 'geçici'}), {wait_s:.1f}s bekleniyor..."
                 )
                 time.sleep(wait_s)
             else:
@@ -579,8 +590,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--gemini-model",
         type=str,
-        default="gemini-2.5-flash",
-        help="Değerlendirici (judge) Gemini modeli (varsayılan: gemini-2.5-flash)",
+        default="gemini-3.5-flash-lite",
+        help="Değerlendirici (judge) Gemini modeli (varsayılan: gemini-3.5-flash-lite)",
     )
     parser.add_argument(
         "--ollama-model",
@@ -620,8 +631,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--max-retries",
         type=int,
-        default=4,
-        help="Hata/rate-limit durumunda tekrar deneme sayısı (varsayılan: 4)",
+        default=6,
+        help="Hata/rate-limit durumunda tekrar deneme sayısı (varsayılan: 6)",
     )
     parser.add_argument(
         "--no-cache",
@@ -696,14 +707,21 @@ def main() -> int:
             use_cache=not args.no_cache,
         )
 
-    # 3. Soruları çalıştır ve skorla (RAG yanıtları önbellekleme/devam etme destekli)
+    # 3. Soruları çalıştır ve skorla (RAG yanıtları ve RAGAS skorları önbellekleme/devam etme destekli)
     rag_cache_path: Optional[Path] = None
     rag_cache: Dict[str, Dict[str, Any]] = {}
+    score_cache_path: Optional[Path] = None
+    score_cache: Dict[str, Dict[str, Any]] = {}
     if not args.no_cache:
         DEFAULT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
         safe_tag = re.sub(r"[^a-zA-Z0-9_-]+", "_", args.tag).strip("_") or "eval"
         safe_model = re.sub(r"[^a-zA-Z0-9_-]+", "_", args.ollama_model).strip("_")
+        safe_judge = re.sub(r"[^a-zA-Z0-9_-]+", "_", args.gemini_model).strip("_")
         rag_cache_path = DEFAULT_CACHE_DIR / f"rag_answers_{safe_tag}_{safe_model}.json"
+        score_cache_path = (
+            DEFAULT_CACHE_DIR
+            / f"ragas_scores_{safe_tag}_{safe_model}_{safe_judge}.json"
+        )
         if rag_cache_path.exists():
             try:
                 with rag_cache_path.open("r", encoding="utf-8") as cf:
@@ -713,6 +731,15 @@ def main() -> int:
                 )
             except Exception:
                 rag_cache = {}
+        if score_cache_path.exists():
+            try:
+                with score_cache_path.open("r", encoding="utf-8") as sf:
+                    score_cache = json.load(sf)
+                print(
+                    f"[CACHE] Önceki RAGAS skorları yüklendi ({len(score_cache)} soru): {score_cache_path.name}"
+                )
+            except Exception:
+                score_cache = {}
 
     rows: List[Dict[str, Any]] = []
     start_time = time.time()
@@ -767,6 +794,10 @@ def main() -> int:
         metric_errors: Dict[str, str] = {}
 
         if metrics is not None:
+            cached_scores = score_cache.get(qid, {})
+            if cached_scores.get("model_answer") != model_answer:
+                cached_scores = {}
+
             metric_inputs = {
                 "faithfulness": {
                     "user_input": question,
@@ -789,7 +820,11 @@ def main() -> int:
                 },
             }
 
+            updated_cache = False
             for m_name, m_obj in metrics.items():
+                if cached_scores.get(m_name) is not None:
+                    scores[m_name] = cached_scores[m_name]
+                    continue
                 val, err = score_with_retry(
                     m_obj,
                     metric_inputs[m_name],
@@ -799,8 +834,18 @@ def main() -> int:
                 if err:
                     metric_errors[m_name] = err
                     print(f"    [HATA] {m_name}: {err[:140]}")
+                elif val is not None:
+                    updated_cache = True
                 if args.delay > 0:
                     time.sleep(args.delay)
+
+            if score_cache_path is not None and updated_cache:
+                score_cache[qid] = {
+                    "model_answer": model_answer,
+                    **{k: v for k, v in scores.items() if v is not None},
+                }
+                with score_cache_path.open("w", encoding="utf-8") as sf:
+                    json.dump(score_cache, sf, ensure_ascii=False, indent=2)
 
             print(
                 f"  -> Skorlar: F={fmt_score(scores['faithfulness'])} | "

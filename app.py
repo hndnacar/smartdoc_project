@@ -13,6 +13,8 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+from feedback.db import init_db, normalize_rating, save_feedback, update_feedback
+
 app = Flask(__name__)
 CORS(app)
 
@@ -41,7 +43,9 @@ def load_or_create_vector_store():
 vector_store = load_or_create_vector_store()
 retriever = vector_store.as_retriever(search_kwargs={"k": 3})
 
-llm = ChatOllama(model="mistral", temperature=0.0)
+MODEL_NAME = "mistral"
+llm = ChatOllama(model=MODEL_NAME, temperature=0.0)
+init_db()
 
 system_prompt = (
     "Sen Martur Fompak için geliştirilmiş bir yapay zeka asistanısın. "
@@ -82,7 +86,8 @@ def ask_question():
         source_docs = retriever.invoke(user_question)
         return jsonify({
             "answer": answer.strip(),
-            "sources": [doc.page_content for doc in source_docs]
+            "sources": [doc.page_content for doc in source_docs],
+            "model": MODEL_NAME
         }), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -156,6 +161,62 @@ def clear_memory():
         build_chain()
         
         return jsonify({"message": "Yapay zeka hafızası ve tüm dosyalar başarıyla sıfırlandı!"}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# --- KULLANICI GERİ BİLDİRİMİ ROTALARI ---
+
+@app.route('/feedback', methods=['POST'])
+def submit_feedback():
+    """Kullanıcı geri bildirimini yerel SQLite veritabanına (feedback/feedback.db) kaydeder."""
+    data = request.get_json(silent=True) or {}
+    question = (data.get("question") or "").strip()
+    answer = (data.get("answer") or "").strip()
+    sources = data.get("sources") if isinstance(data.get("sources"), list) else []
+    model_name = (data.get("model_name") or data.get("model") or MODEL_NAME).strip()
+    rating = normalize_rating(data.get("rating"))
+    comment = (data.get("comment") or "").strip()
+
+    if not question or not answer:
+        return jsonify({"error": "Soru ve cevap alanları zorunludur."}), 400
+    if rating is None:
+        return jsonify({"error": "Geçerli bir değerlendirme ('up' veya 'down') gönderilmelidir."}), 400
+
+    try:
+        record = save_feedback(
+            question=question,
+            answer=answer,
+            sources=sources,
+            model_name=model_name,
+            rating=rating,
+            comment=comment,
+        )
+        return jsonify({
+            "message": "Geri bildiriminiz kaydedildi.",
+            **record,
+        }), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/feedback/<int:feedback_id>', methods=['PATCH'])
+def edit_feedback(feedback_id):
+    """Mevcut geri bildirim kaydının puanını veya isteğe bağlı yorumunu günceller."""
+    data = request.get_json(silent=True) or {}
+    rating = data.get("rating") if "rating" in data else None
+    comment = data.get("comment") if "comment" in data else None
+
+    if rating is None and comment is None:
+        return jsonify({"error": "Güncellenecek alan (rating veya comment) belirtilmelidir."}), 400
+    if rating is not None and normalize_rating(rating) is None:
+        return jsonify({"error": "Geçersiz değerlendirme ('up' veya 'down')."}), 400
+
+    try:
+        updated = update_feedback(feedback_id=feedback_id, rating=rating, comment=comment)
+        if not updated:
+            return jsonify({"error": "Geri bildirim kaydı bulunamadı."}), 404
+        return jsonify({"message": "Geri bildirim güncellendi.", "id": feedback_id}), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 

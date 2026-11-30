@@ -100,6 +100,18 @@
         .user-message { align-self: flex-end; background-color: var(--accent-blue); color: white; border-bottom-right-radius: 4px; }
         .bot-message { align-self: flex-start; background-color: white; color: var(--text-dark); border-bottom-left-radius: 4px; border: 1px solid #e2e8f0; }
         .source-text { display: block; margin-top: 8px; font-size: 11px; color: var(--accent-blue); background: rgba(0,91,181,0.05); padding: 4px 8px; border-radius: 4px; }
+        .feedback-bar { margin-top: 8px; padding-top: 6px; border-top: 1px solid #eef2f7; display: flex; flex-direction: column; gap: 6px; }
+        .feedback-actions { display: flex; align-items: center; gap: 6px; }
+        .feedback-btn { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 13px; transition: 0.2s; }
+        .feedback-btn:hover { background: #e2e8f0; }
+        .feedback-btn.active-up { background: #dcfce7; border-color: #16a34a; }
+        .feedback-btn.active-down { background: #fee2e2; border-color: #dc2626; }
+        .feedback-comment-row { display: flex; gap: 5px; align-items: center; }
+        .feedback-comment-input { flex: 1; padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 12px; outline: none; }
+        .feedback-comment-input:focus { border-color: var(--accent-blue); }
+        .feedback-comment-btn { background: var(--accent-blue); color: white; border: none; border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer; white-space: nowrap; }
+        .feedback-comment-btn:hover { background: var(--primary-blue); }
+        .feedback-status { font-size: 11px; color: var(--text-muted); }
     </style>
 </head>
 <body>
@@ -416,7 +428,12 @@
                 });
                 const data = await response.json();
                 document.getElementById(loadingId).remove();
-                if (response.ok) appendChatMessage(data.answer, 'bot-message', true);
+                if (response.ok) appendChatMessage(data.answer, 'bot-message', true, null, {
+                    question: question,
+                    answer: data.answer,
+                    sources: Array.isArray(data.sources) ? data.sources : [],
+                    model_name: data.model || 'mistral'
+                });
                 else appendChatMessage('Hata: ' + data.error, 'bot-message');
             } catch (error) {
                 document.getElementById(loadingId).remove();
@@ -424,14 +441,134 @@
             }
         }
 
-        function appendChatMessage(text, className, hasSource = false, id = null) {
+        function appendChatMessage(text, className, hasSource = false, id = null, qaMeta = null) {
             const msgDiv = document.createElement('div');
             msgDiv.className = `message ${className}`;
             if(id) msgDiv.id = id;
             msgDiv.innerHTML = text.replace(/\n/g, '<br>');
             if (hasSource) msgDiv.innerHTML += `<span class="source-text"><i class="fa-solid fa-check"></i> Kaynaktan Teyitli</span>`;
+            if (hasSource && qaMeta) {
+                msgDiv.appendChild(createFeedbackWidget(qaMeta));
+            }
             document.getElementById('chat-body').appendChild(msgDiv);
             document.getElementById('chat-body').scrollTop = document.getElementById('chat-body').scrollHeight;
+        }
+
+        function createFeedbackWidget(qaMeta) {
+            const bar = document.createElement('div');
+            bar.className = 'feedback-bar';
+
+            const actions = document.createElement('div');
+            actions.className = 'feedback-actions';
+
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'feedback-btn';
+            upBtn.textContent = '👍';
+            upBtn.title = 'Faydalı cevap';
+
+            const downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'feedback-btn';
+            downBtn.textContent = '👎';
+            downBtn.title = 'Yetersiz / hatalı cevap';
+
+            const statusSpan = document.createElement('span');
+            statusSpan.className = 'feedback-status';
+
+            actions.appendChild(upBtn);
+            actions.appendChild(downBtn);
+            actions.appendChild(statusSpan);
+
+            const commentRow = document.createElement('div');
+            commentRow.className = 'feedback-comment-row';
+
+            const commentInput = document.createElement('input');
+            commentInput.type = 'text';
+            commentInput.className = 'feedback-comment-input';
+            commentInput.placeholder = 'Kısa yorum (isteğe bağlı)...';
+            commentInput.maxLength = 300;
+
+            const commentBtn = document.createElement('button');
+            commentBtn.type = 'button';
+            commentBtn.className = 'feedback-comment-btn';
+            commentBtn.textContent = 'Gönder';
+
+            commentRow.appendChild(commentInput);
+            commentRow.appendChild(commentBtn);
+
+            bar.appendChild(actions);
+            bar.appendChild(commentRow);
+
+            let feedbackId = null;
+            let selectedRating = null;
+
+            async function sendFeedback(rating) {
+                selectedRating = rating;
+                upBtn.classList.toggle('active-up', rating === 'up');
+                downBtn.classList.toggle('active-down', rating === 'down');
+                statusSpan.style.color = '#6b7280';
+                statusSpan.textContent = 'Kaydediliyor...';
+
+                const comment = commentInput.value.trim();
+                try {
+                    let response;
+                    if (feedbackId === null) {
+                        response = await fetch('http://127.0.0.1:5000/feedback', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                question: qaMeta.question,
+                                answer: qaMeta.answer,
+                                sources: qaMeta.sources,
+                                model_name: qaMeta.model_name,
+                                rating: rating,
+                                comment: comment
+                            })
+                        });
+                    } else {
+                        response = await fetch(`http://127.0.0.1:5000/feedback/${feedbackId}`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ rating: rating, comment: comment })
+                        });
+                    }
+                    const data = await response.json();
+                    if (response.ok) {
+                        if (feedbackId === null && data.id) feedbackId = data.id;
+                        statusSpan.style.color = '#10b981';
+                        statusSpan.textContent = comment ? 'Kaydedildi ✓' : 'Kaydedildi ✓';
+                    } else {
+                        statusSpan.style.color = '#ef4444';
+                        statusSpan.textContent = data.error || 'Kayıt hatası';
+                    }
+                } catch (err) {
+                    statusSpan.style.color = '#ef4444';
+                    statusSpan.textContent = 'Bağlantı hatası';
+                }
+            }
+
+            async function submitComment() {
+                if (!selectedRating) {
+                    statusSpan.style.color = '#f59e0b';
+                    statusSpan.textContent = 'Önce 👍 veya 👎 seçin';
+                    return;
+                }
+                await sendFeedback(selectedRating);
+                if (feedbackId !== null && commentInput.value.trim()) {
+                    statusSpan.style.color = '#10b981';
+                    statusSpan.textContent = 'Yorum kaydedildi ✓';
+                }
+            }
+
+            upBtn.addEventListener('click', () => sendFeedback('up'));
+            downBtn.addEventListener('click', () => sendFeedback('down'));
+            commentBtn.addEventListener('click', submitComment);
+            commentInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') submitComment();
+            });
+
+            return bar;
         }
     </script>
 </body>

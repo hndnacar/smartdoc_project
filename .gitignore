@@ -22,3 +22,10 @@ Thumbs.db
 # Evaluation cache
 eval/.cache/
 
+# User feedback database (local only)
+feedback/feedback.db
+feedback/*.db
+feedback/*.db-wal
+feedback/*.db-shm
+
+

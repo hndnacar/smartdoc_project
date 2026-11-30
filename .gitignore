@@ -28,4 +28,8 @@ feedback/*.db
 feedback/*.db-wal
 feedback/*.db-shm
 
+# Local/confidential test documents
+docs/template_2.pdf
+
+
 

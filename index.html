@@ -254,10 +254,19 @@
     <!-- JAVASCRIPT: MANTIK VE İŞLEVSELLİK -->
     <script>
         // 1. LOGIN SİSTEMİ
+        const USERS = {
+            'handan': { pass: 'martur2026', displayName: 'Handan A. (AI Intern)', initials: 'HA' },
+            'demo': { pass: 'smartdoc2026', displayName: 'Demo Kullanıcı', initials: 'DK' }
+        };
+
         document.getElementById('login-btn').addEventListener('click', () => {
-            const user = document.getElementById('username').value;
+            const user = document.getElementById('username').value.trim();
             const pass = document.getElementById('password').value;
-            if(user === 'handan' && pass === 'martur2026') {
+            const account = USERS[user];
+            if (account && account.pass === pass) {
+                document.getElementById('logged-user-name').innerText = account.displayName;
+                document.querySelector('.user-avatar').innerText = account.initials;
+                document.getElementById('login-error').style.display = 'none';
                 document.getElementById('login-screen').style.display = 'none';
                 document.getElementById('app-container').style.display = 'flex';
                 fetchDocuments();

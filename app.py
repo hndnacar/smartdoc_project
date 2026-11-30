@@ -30,20 +30,39 @@ print("Sistem ayağa kalkıyor, yerel hafıza ve Llama 3.2 yükleniyor...")
 
 # 2. HAFIZA (FAISS) YÜKLEME VEYA SIFIRDAN OLUŞTURMA
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+PLACEHOLDER_TEXT = "Sistem başlatıldı, henüz döküman yüklenmedi."
+
+def remove_placeholder_docs(vs):
+    """Gerçek dökümanlar mevcutsa başlangıçtaki boş yer tutucu kaydı FAISS'ten temizler."""
+    doc_dict = getattr(vs.docstore, "_dict", {})
+    placeholder_ids = [
+        doc_id for doc_id, doc in doc_dict.items()
+        if doc.metadata.get("__placeholder__") or doc.page_content.strip() == PLACEHOLDER_TEXT
+    ]
+    real_doc_count = len(doc_dict) - len(placeholder_ids)
+    if placeholder_ids and real_doc_count > 0:
+        vs.delete(placeholder_ids)
+        vs.save_local(FAISS_INDEX_FOLDER)
 
 def load_or_create_vector_store():
     if os.path.exists(FAISS_INDEX_FOLDER):
-        return FAISS.load_local(FAISS_INDEX_FOLDER, embeddings, allow_dangerous_deserialization=True)
+        vs = FAISS.load_local(FAISS_INDEX_FOLDER, embeddings, allow_dangerous_deserialization=True)
+        remove_placeholder_docs(vs)
+        return vs
     else:
         # Eğer hafıza klasörü yoksa (veya silinmişse) boş bir hafıza başlatıyoruz
-        dummy_db = FAISS.from_texts(["Sistem başlatıldı, henüz döküman yüklenmedi."], embeddings)
+        dummy_db = FAISS.from_texts(
+            [PLACEHOLDER_TEXT],
+            embeddings,
+            metadatas=[{"__placeholder__": True}],
+        )
         dummy_db.save_local(FAISS_INDEX_FOLDER)
         return dummy_db
 
 vector_store = load_or_create_vector_store()
 retriever = vector_store.as_retriever(search_kwargs={"k": 3})
 
-MODEL_NAME = "mistral"
+MODEL_NAME = os.environ.get("OLLAMA_MODEL", "mistral")
 llm = ChatOllama(model=MODEL_NAME, temperature=0.0)
 init_db()
 
@@ -113,6 +132,7 @@ def upload_file():
             texts = text_splitter.split_documents(documents)
             
             vector_store.add_documents(texts)
+            remove_placeholder_docs(vector_store)
             vector_store.save_local(FAISS_INDEX_FOLDER)
             
             retriever = vector_store.as_retriever(search_kwargs={"k": 3})

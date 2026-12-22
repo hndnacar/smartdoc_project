@@ -1,12 +1,31 @@
-# SmartDoc — Kurumsal Dökümanlar İçin Yerel RAG Asistanı
+<div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?logo=flask&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-LCEL%20RAG-1C3C3C?logo=chainlink&logoColor=white)
-![FAISS](https://img.shields.io/badge/Vector%20DB-FAISS-005BB5)
-![Ollama](https://img.shields.io/badge/LLM-Ollama%20(Local)-222222)
-![RAGAS](https://img.shields.io/badge/Evaluation-RAGAS-10B981)
-![SQLite](https://img.shields.io/badge/Feedback-SQLite-003B57?logo=sqlite&logoColor=white)
+# 📄 SmartDoc — Kurumsal Dökümanlar İçin Yerel RAG Asistanı
+
+**%100 Yerel LLM (Ollama) · LangChain LCEL · FAISS Vektör Arama · Halüsinasyon Koruması · RAGAS Değerlendirme · SQLite Geri Bildirim Döngüsü**
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?style=flat-square&logo=flask&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-LCEL%20RAG-1C3C3C?style=flat-square&logo=chainlink&logoColor=white)
+![FAISS](https://img.shields.io/badge/Vector%20DB-FAISS-005BB5?style=flat-square)
+![Ollama](https://img.shields.io/badge/LLM-Ollama%20(Local)-222222?style=flat-square)
+![RAGAS](https://img.shields.io/badge/Evaluation-RAGAS-10B981?style=flat-square)
+![SQLite](https://img.shields.io/badge/Feedback-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+
+<p>
+  <a href="https://hndnacar.github.io/smartdoc.html">Proje Vitrini</a> •
+  <a href="#ekran-görüntüleri">Ekran Görüntüleri</a> •
+  <a href="#sistem-mimarisi-ve-teknik-parametreler">Mimari</a> •
+  <a href="#ragas-baseline-değerlendirme-sonuçları">RAGAS Sonuçları</a> •
+  <a href="#kurulum-ve-çalıştırma">Kurulum</a> •
+  <a href="#api-uç-noktaları-ve-örnek-şemalar">API</a>
+</p>
+
+<img src="assets/screenshots/03_chat_qa_feedback.png" alt="SmartDoc Canlı BI Asistanı ve Kaynak Teyitli Soru-Cevap" width="96%" />
+
+</div>
+
+---
 
 **SmartDoc**, kurumsal PDF dökümanlarını (İnsan Kaynakları politikaları, etik ilkeler, teknik üretim kılavuzları, kalite ve İSG prosedürleri vb.) tamamen **yerel dil modelleri (Ollama)**, **çok dilli Hugging Face gömme (embedding) modelleri** ve **FAISS vektör veritabanı** ile indeksleyip Türkçe soru-cevap yapabilen uçtan uca bir **RAG (Retrieval-Augmented Generation)** platformudur.
 
